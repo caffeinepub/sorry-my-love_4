@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 18 0.08 0;
+    --foreground: 95 0.02 350;
+    --card: 22 0.06 350;
+    --card-foreground: 95 0.02 350;
+    --popover: 22 0.06 350;
+    --popover-foreground: 95 0.02 350;
+    --primary: 65 0.22 10;
+    --primary-foreground: 98 0.005 350;
+    --secondary: 30 0.12 350;
+    --secondary-foreground: 95 0.02 350;
+    --muted: 25 0.06 350;
+    --muted-foreground: 70 0.06 350;
+    --accent: 72 0.18 355;
+    --accent-foreground: 98 0.005 350;
+    --destructive: 55 0.22 25;
+    --destructive-foreground: 98 0.005 350;
+    --border: 30 0.08 350;
+    --input: 30 0.08 350;
+    --ring: 65 0.22 10;
+    --radius: 1rem;
+    --chart-1: 65 0.22 10;
+    --chart-2: 72 0.18 355;
+    --chart-3: 60 0.15 330;
+    --chart-4: 55 0.2 20;
+    --chart-5: 70 0.12 300;
+    --sidebar: 18 0.08 0;
+    --sidebar-foreground: 95 0.02 350;
+    --sidebar-primary: 65 0.22 10;
+    --sidebar-primary-foreground: 98 0.005 350;
+    --sidebar-accent: 30 0.12 350;
+    --sidebar-accent-foreground: 95 0.02 350;
+    --sidebar-border: 30 0.08 350;
+    --sidebar-ring: 65 0.22 10;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Lato", sans-serif;
+  }
+}
+
+/* Floating hearts animation */
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120px) rotate(20deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-15px);
+  }
+  75% {
+    transform: translateX(15px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(65% 0.28 10 / 0.4), 0 0 40px
+      oklch(65% 0.28 10 / 0.2), 0 0 80px oklch(65% 0.28 10 / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px oklch(65% 0.28 10 / 0.7), 0 0 60px
+      oklch(65% 0.28 10 / 0.4), 0 0 100px oklch(65% 0.28 10 / 0.2);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.15);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes confettiBurst {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.heart-float {
+  position: fixed;
+  pointer-events: none;
+  animation: floatUp linear infinite, sway ease-in-out infinite;
+  user-select: none;
+  z-index: 0;
+}
+
+.btn-forgive {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.heart-beat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+.card-entrance {
+  animation: cardEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fade-slide-in {
+  opacity: 0;
+  animation: fadeSlideIn 0.8s ease-out forwards;
+}
+
+.confetti-piece {
+  position: fixed;
+  pointer-events: none;
+  animation: confettiBurst 1.2s ease-out forwards;
+  z-index: 100;
+  border-radius: 50%;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    oklch(85% 0.18 10),
+    oklch(75% 0.22 350),
+    oklch(80% 0.15 330)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.glass-card {
+  background: oklch(22% 0.06 350 / 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid oklch(60% 0.15 10 / 0.2);
+  box-shadow: 0 0 0 1px oklch(60% 0.15 10 / 0.1), 0 20px 60px
+    oklch(10% 0.08 0 / 0.6), 0 0 80px oklch(60% 0.22 10 / 0.08) inset;
+}
+
+.success-glow {
+  box-shadow: 0 0 40px oklch(70% 0.22 355 / 0.3), 0 0 80px
+    oklch(70% 0.22 355 / 0.15);
+}
